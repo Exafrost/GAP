@@ -2,7 +2,8 @@
 export const CALCULATORS = {
   'wonders-total': SevenWonders,
   'miams': Miams,
-  'scoville': Scoville
+  'scoville': Scoville,
+  'somme': Somme
 };
 
 const NumberOrZero = (x) => Number(x) || 0;
@@ -44,4 +45,8 @@ export function Scoville(valueDict = {}){
     Plaques: NumberOrZero(valueDict.plaques)
   };
   return {total: Object.values(parts).reduce((a, b) => a + b, 0), parts }
+}
+
+export function Somme(valueDict = {}){
+  return {total: Object.values(valueDict).reduce((a, b) => a + b, 0), valueDict }
 }
