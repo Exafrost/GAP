@@ -3,6 +3,7 @@ export const CALCULATORS = {
   'wonders-total': SevenWonders,
   'miams': Miams,
   'scoville': Scoville,
+  'harmonie': Harmonie,
   'somme': Somme
 };
 
@@ -43,6 +44,25 @@ export function Scoville(valueDict = {}){
     TuileBonus: NumberOrZero(valueDict.tuilebonus),
     Pieces: NumberOrZero(valueDict.piece),
     Plaques: NumberOrZero(valueDict.plaques)
+  };
+  return {total: Object.values(parts).reduce((a, b) => a + b, 0), parts }
+}
+
+export function Harmonie(valueDict = {}){
+  const parts = {
+    Arbre: NumberOrZero(valueDict.arbre),
+    Rocher: NumberOrZero(valueDict.rocher),
+    Champ: NumberOrZero(valueDict.champ),
+    Batiment: NumberOrZero(valueDict.batiment),
+    Riviere: NumberOrZero(valueDict.riviere),
+    Animal1 : NumberOrZero(valueDict.animal1),
+    Animal2 : NumberOrZero(valueDict.animal2),
+    Animal3 : NumberOrZero(valueDict.animal3),
+    Animal4 : NumberOrZero(valueDict.animal4),
+    Animal5 : NumberOrZero(valueDict.animal5),
+    Animal6 : NumberOrZero(valueDict.animal6),
+    Animal7 : NumberOrZero(valueDict.animal7),
+    Animal8 : NumberOrZero(valueDict.animal8),
   };
   return {total: Object.values(parts).reduce((a, b) => a + b, 0), parts }
 }
